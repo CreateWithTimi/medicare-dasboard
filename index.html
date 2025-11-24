@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Patient Portal - Manage appointments, prescriptions, and medical history"
+    />
+    <title>Patient Portal | HealthTrack</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <input
+      type="checkbox"
+      id="theme-toggle"
+      class="theme-toggle"
+      aria-label="Toggle dark mode"
+    />
+    <input
+      type="checkbox"
+      id="nav-toggle"
+      class="nav-toggle"
+      aria-label="Toggle navigation menu"
+    />
+
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar__container">
+          <label for="nav-toggle" class="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+
+          <div class="topbar__brand">
+            <svg
+              class="logo-icon"
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="32" height="32" rx="8" fill="#4b74ff" />
+              <path
+                d="M16 9v14M9 16h14"
+                stroke="white"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h1 class="topbar__title">HealthTrack</h1>
+          </div>
+
+          <div class="topbar__profile">
+            <label
+              for="theme-toggle"
+              class="theme-switch"
+              aria-label="Toggle theme"
+            >
+              <svg
+                class="theme-icon theme-icon--sun"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M10 1v2M10 17v2M3.22 3.22l1.42 1.42M15.36 15.36l1.42 1.42M1 10h2M17 10h2M3.22 16.78l1.42-1.42M15.36 4.64l1.42-1.42"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg
+                class="theme-icon theme-icon--moon"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M17 10.5A7 7 0 118.5 3a5.5 5.5 0 008.5 7.5z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </label>
+            <div class="profile">
+              <img
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+                alt="Sarah Johnson profile"
+                class="profile__avatar"
+              />
+              <div class="profile__info">
+                <span class="profile__name">Sarah Johnson</span>
+                <span class="profile__role">Patient ID: #PT-2847</span>
+              </div>
+            </div>
+            <button class="btn btn--ghost" aria-label="Logout">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <nav class="sidebar__nav">
+          <a
+            href="#dashboard"
+            class="nav-item nav-item--active"
+            aria-current="page"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3 9l9-7 9 7v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="#appointments" class="nav-item">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="3"
+                y="4"
+                width="14"
+                height="14"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M7 2v4M13 2v4M3 8h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Appointments</span>
+          </a>
+          <a href="#prescriptions" class="nav-item">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14 3v4a1 1 0 001 1h4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M17 18H7a2 2 0 01-2-2V4a2 2 0 012-2h7l5 5v9a2 2 0 01-2 2z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Prescriptions</span>
+          </a>
+          <a href="#medical-history" class="nav-item">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M18 13v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M15 3h4v4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M10 10l9-9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Medical History</span>
+          </a>
+          <a href="#messages" class="nav-item">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M18 9.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L2 18l.9-3.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Messages</span>
+            <span class="badge badge--danger badge--sm">3</span>
+          </a>
+          <a href="#settings" class="nav-item">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="10"
+                cy="10"
+                r="3"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M10 1v2M10 17v2M3.22 3.22l1.42 1.42M15.36 15.36l1.42 1.42M1 10h2M17 10h2M3.22 16.78l1.42-1.42M15.36 4.64l1.42-1.42"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="portal">
+        <section class="vitals" id="dashboard">
+          <h2 class="section-title">Health Overview</h2>
+          <div class="vitals-grid">
+            <article class="vital-card">
+              <div class="vital-card__icon vital-card__icon--success">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="vital-card__content">
+                <span class="vital-card__label">Blood Pressure</span>
+                <span class="vital-card__value">120/80</span>
+                <span class="vital-card__unit">mmHg</span>
+              </div>
+              <span class="badge badge--success">Normal</span>
+            </article>
+
+            <article class="vital-card">
+              <div class="vital-card__icon vital-card__icon--success">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M22 12h-4l-3 9L9 3l-3 9H2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="vital-card__content">
+                <span class="vital-card__label">Heart Rate</span>
+                <span class="vital-card__value">72</span>
+                <span class="vital-card__unit">bpm</span>
+              </div>
+              <span class="badge badge--success">Normal</span>
+            </article>
+
+            <article class="vital-card">
+              <div class="vital-card__icon vital-card__icon--success">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="vital-card__content">
+                <span class="vital-card__label">Temperature</span>
+                <span class="vital-card__value">98.6</span>
+                <span class="vital-card__unit">°F</span>
+              </div>
+              <span class="badge badge--success">Normal</span>
+            </article>
+
+            <article class="vital-card">
+              <div class="vital-card__icon vital-card__icon--warn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M12 6v6l4 2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="vital-card__content">
+                <span class="vital-card__label">Next Check-up</span>
+                <span class="vital-card__value">3</span>
+                <span class="vital-card__unit">days</span>
+              </div>
+              <span class="badge badge--warn-health">Upcoming</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="appointments" id="appointments">
+          <div class="section-header">
+            <h2 class="section-title">Upcoming Appointments</h2>
+            <button class="btn btn--brand">Book New</button>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <div class="card__header">
+                <img
+                  src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrSmith"
+                  alt="Dr. Michael Smith"
+                  class="card__avatar"
+                />
+                <div class="card__info">
+                  <h3 class="card__title">Dr. Michael Smith</h3>
+                  <p class="card__subtitle">Cardiology</p>
+                </div>
+                <span class="badge badge--confirmed">Confirmed</span>
+              </div>
+              <div class="card__body">
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="2"
+                      y="3"
+                      width="12"
+                      height="12"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M5 1v4M11 1v4M2 6h12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span>Monday, Oct 21, 2025</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M8 4v4l3 2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>2:30 PM - 3:00 PM</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M13 6.5c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 0110 0z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle
+                      cx="8"
+                      cy="6.5"
+                      r="1.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span>Room 304, Main Building</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <button class="btn btn--ghost">Cancel</button>
+                <button class="btn btn--brand">Reschedule</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <img
+                  src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrJones"
+                  alt="Dr. Emily Jones"
+                  class="card__avatar"
+                />
+                <div class="card__info">
+                  <h3 class="card__title">Dr. Emily Jones</h3>
+                  <p class="card__subtitle">General Practice</p>
+                </div>
+                <span class="badge badge--pending">Pending</span>
+              </div>
+              <div class="card__body">
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="2"
+                      y="3"
+                      width="12"
+                      height="12"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M5 1v4M11 1v4M2 6h12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span>Thursday, Oct 24, 2025</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M8 4v4l3 2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>10:00 AM - 10:30 AM</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="2"
+                      y="4"
+                      width="12"
+                      height="9"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M2 7h12M6 10h4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>Video Consultation</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <button class="btn btn--ghost">Cancel</button>
+                <button class="btn btn--accent">Join Call</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__header">
+                <img
+                  src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrLee"
+                  alt="Dr. David Lee"
+                  class="card__avatar"
+                />
+                <div class="card__info">
+                  <h3 class="card__title">Dr. David Lee</h3>
+                  <p class="card__subtitle">Orthopedics</p>
+                </div>
+                <span class="badge badge--cancelled">Cancelled</span>
+              </div>
+              <div class="card__body">
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="2"
+                      y="3"
+                      width="12"
+                      height="12"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M5 1v4M11 1v4M2 6h12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span>Saturday, Oct 19, 2025</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M8 4v4l3 2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>9:00 AM - 9:30 AM</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M13 6.5c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 0110 0z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle
+                      cx="8"
+                      cy="6.5"
+                      r="1.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span>Room 201, West Wing</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <button class="btn btn--brand">Rebook</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="prescriptions" id="prescriptions">
+          <div class="section-header">
+            <h2 class="section-title">Active Prescriptions</h2>
+          </div>
+
+          <div class="card-grid">
+            <article class="panel prescription-card">
+              <div class="prescription-card__header">
+                <div class="prescription-card__doctor">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrSmith"
+                    alt="Dr. Michael Smith"
+                    class="prescription-card__avatar"
+                  />
+                  <div>
+                    <h3 class="prescription-card__title">Dr. Michael Smith</h3>
+                    <p class="prescription-card__date">
+                      Prescribed: Oct 10, 2025
+                    </p>
+                  </div>
+                </div>
+                <span class="badge badge--accent">Active</span>
+              </div>
+              <div class="prescription-card__body">
+                <div class="medication">
+                  <h4 class="medication__name">Lisinopril 10mg</h4>
+                  <p class="medication__details">
+                    Take 1 tablet daily • 30 days supply
+                  </p>
+                </div>
+                <div class="medication">
+                  <h4 class="medication__name">Atorvastatin 20mg</h4>
+                  <p class="medication__details">
+                    Take 1 tablet at bedtime • 90 days supply
+                  </p>
+                </div>
+              </div>
+              <div class="prescription-card__footer">
+                <button class="btn btn--brand">Request Refill</button>
+              </div>
+            </article>
+
+            <article class="panel prescription-card">
+              <div class="prescription-card__header">
+                <div class="prescription-card__doctor">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrJones"
+                    alt="Dr. Emily Jones"
+                    class="prescription-card__avatar"
+                  />
+                  <div>
+                    <h3 class="prescription-card__title">Dr. Emily Jones</h3>
+                    <p class="prescription-card__date">
+                      Prescribed: Sep 28, 2025
+                    </p>
+                  </div>
+                </div>
+                <span class="badge badge--warn">Expiring Soon</span>
+              </div>
+              <div class="prescription-card__body">
+                <div class="medication">
+                  <h4 class="medication__name">Metformin 500mg</h4>
+                  <p class="medication__details">
+                    Take 2 tablets twice daily • 15 days remaining
+                  </p>
+                </div>
+              </div>
+              <div class="prescription-card__footer">
+                <button class="btn btn--brand">Request Refill</button>
+              </div>
+            </article>
+
+            <article class="panel prescription-card">
+              <div class="prescription-card__header">
+                <div class="prescription-card__doctor">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrLee"
+                    alt="Dr. David Lee"
+                    class="prescription-card__avatar"
+                  />
+                  <div>
+                    <h3 class="prescription-card__title">Dr. David Lee</h3>
+                    <p class="prescription-card__date">
+                      Prescribed: Aug 15, 2025
+                    </p>
+                  </div>
+                </div>
+                <span class="badge badge--muted">Completed</span>
+              </div>
+              <div class="prescription-card__body">
+                <div class="medication">
+                  <h4 class="medication__name">Ibuprofen 400mg</h4>
+                  <p class="medication__details">
+                    Take as needed for pain • 14 days course
+                  </p>
+                </div>
+              </div>
+              <div class="prescription-card__footer">
+                <button class="btn btn--ghost">View Details</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="medical-history" id="medical-history">
+          <div class="section-header">
+            <h2 class="section-title">Medical History</h2>
+            <button class="btn btn--ghost">Download Records</button>
+          </div>
+
+          <div class="panel history-table">
+            <div class="history-table__header">
+              <div class="history-table__cell">Date</div>
+              <div class="history-table__cell">Doctor</div>
+              <div class="history-table__cell">Department</div>
+              <div class="history-table__cell">Summary</div>
+              <div class="history-table__cell">Status</div>
+            </div>
+
+            <div class="history-table__row">
+              <div class="history-table__cell" data-label="Date">
+                <strong>Oct 10, 2025</strong>
+              </div>
+              <div class="history-table__cell" data-label="Doctor">
+                <div class="doctor-info">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrSmith"
+                    alt="Dr. Smith"
+                  />
+                  <span>Dr. Michael Smith</span>
+                </div>
+              </div>
+              <div class="history-table__cell" data-label="Department">
+                Cardiology
+              </div>
+              <div class="history-table__cell" data-label="Summary">
+                <p class="summary-text">
+                  Routine cardiovascular check-up. Blood pressure and heart
+                  rhythm normal. Continue current medication.
+                </p>
+              </div>
+              <div class="history-table__cell" data-label="Status">
+                <span class="badge badge--accent">Stable</span>
+              </div>
+            </div>
+
+            <div class="history-table__row">
+              <div class="history-table__cell" data-label="Date">
+                <strong>Sep 28, 2025</strong>
+              </div>
+              <div class="history-table__cell" data-label="Doctor">
+                <div class="doctor-info">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrJones"
+                    alt="Dr. Jones"
+                  />
+                  <span>Dr. Emily Jones</span>
+                </div>
+              </div>
+              <div class="history-table__cell" data-label="Department">
+                General Practice
+              </div>
+              <div class="history-table__cell" data-label="Summary">
+                <p class="summary-text">
+                  Annual physical examination. Blood work ordered to monitor
+                  glucose and cholesterol levels.
+                </p>
+              </div>
+              <div class="history-table__cell" data-label="Status">
+                <span class="badge badge--warn">Follow-up</span>
+              </div>
+            </div>
+
+            <div class="history-table__row">
+              <div class="history-table__cell" data-label="Date">
+                <strong>Aug 15, 2025</strong>
+              </div>
+              <div class="history-table__cell" data-label="Doctor">
+                <div class="doctor-info">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrLee"
+                    alt="Dr. Lee"
+                  />
+                  <span>Dr. David Lee</span>
+                </div>
+              </div>
+              <div class="history-table__cell" data-label="Department">
+                Orthopedics
+              </div>
+              <div class="history-table__cell" data-label="Summary">
+                <p class="summary-text">
+                  Minor knee pain evaluation. Recommended physical therapy and
+                  anti-inflammatory medication.
+                </p>
+              </div>
+              <div class="history-table__cell" data-label="Status">
+                <span class="badge badge--accent">Stable</span>
+              </div>
+            </div>
+
+            <div class="history-table__row">
+              <div class="history-table__cell" data-label="Date">
+                <strong>Jul 03, 2025</strong>
+              </div>
+              <div class="history-table__cell" data-label="Doctor">
+                <div class="doctor-info">
+                  <img
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=DrChen"
+                    alt="Dr. Chen"
+                  />
+                  <span>Dr. Lisa Chen</span>
+                </div>
+              </div>
+              <div class="history-table__cell" data-label="Department">
+                Dermatology
+              </div>
+              <div class="history-table__cell" data-label="Summary">
+                <p class="summary-text">
+                  Skin screening for suspicious mole. Biopsy performed, results
+                  negative for malignancy.
+                </p>
+              </div>
+              <div class="history-table__cell" data-label="Status">
+                <span class="badge badge--info">New Condition</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          &copy; 2025 Create With Timi &middot; Health Portal UI &middot;
+          Frontend Project
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
